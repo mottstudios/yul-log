@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Yul Log 2026</title>
+<meta name="claude:search" content="A single-page holiday newspaper shown full-screen on black. Tap or click to zoom in close enough to read, then swipe or drag to move around the page; tap again to zoom back out.">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#v{position:fixed;inset:0;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:zoom-in;-webkit-overflow-scrolling:touch}
+#v img{display:block;max-width:90%;max-height:90%;user-select:none;-webkit-user-drag:none}
+#v.z{display:block;overflow:auto;cursor:zoom-out}
+#v.z img{max-width:none;max-height:none}
+</style></head><body>
+<div id="v"><img id="i" src="yul-log.jpg" alt="The Yul Log 2026" draggable="false"></div>
+<script>
+{
+const v=document.getElementById('v'),i=document.getElementById('i');
+let moved=false,down=null;
+function zoomAt(cx,cy){
+  const r=i.getBoundingClientRect(),fx=(cx-r.left)/r.width,fy=(cy-r.top)/r.height;
+  const w=Math.max(i.naturalWidth*0.75,innerWidth*2.5);
+  v.classList.add('z');i.style.width=w+'px';
+  const h=i.offsetHeight;
+  v.scrollLeft=fx*w-cx;v.scrollTop=fy*h-cy;
+}
+function unzoom(){v.classList.remove('z');i.style.width='';}
+v.addEventListener('click',e=>{
+  if(moved){moved=false;return}
+  if(v.classList.contains('z'))unzoom();else zoomAt(e.clientX,e.clientY);
+});
+v.addEventListener('mousedown',e=>{if(e.button||!v.classList.contains('z'))return;down={x:e.clientX,y:e.clientY,l:v.scrollLeft,t:v.scrollTop};moved=false;e.preventDefault()});
+addEventListener('mousemove',e=>{if(!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;v.scrollLeft=down.l-dx;v.scrollTop=down.t-dy});
+addEventListener('mouseup',()=>{down=null});
+addEventListener('keydown',e=>{if(e.key==='Escape')unzoom()});
+}
+</script>
+</body></html>
